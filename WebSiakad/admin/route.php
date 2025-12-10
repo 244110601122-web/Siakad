@@ -9,29 +9,54 @@ switch ($p) {
         require_once "dashboard.php";
         break;
     case 'dosen.php':
-        require_once "dosen.php";
+        require_once "dosen/dosen.php";
         break;
     case 'mahasiswa.php':
-        require_once "mahasiswa.php";
+        require_once "mahasiswa/mahasiswa.php";
         break;
     case 'gantipwd.php':
         require_once "gantipwd.php";
         break;
-    case 'tambahmhs.php':
-        require_once "tambahmhs.php";
+    case 'tambahmhs':
+        require_once "mahasiswa/tambahmhs.php";
         break;
     case 'pegawai.php':
-        require_once "pegawai.php";
+        require_once "pegawai/pegawai.php";
         break;
-    case 'detail':
-        require_once "detail.php";
+    case 'detailmhs':
+        require_once "mahasiswa/detailmhs.php";
         break;
-    case 'edit':
-        require_once "edit.php";
+    case 'editmhs':
+        require_once "mahasiswa/editmhs.php";
         break;
-    case 'delete':
-        require_once "delete.php";
+    case 'deletemhs':
+        require_once "mahasiswa/deletemhs.php";
         break;
+    case 'detaildsn':
+        require_once "dosen/detaildsn.php";
+        break;
+    case 'editdsn':
+        require_once "dosen/editdsn.php";
+        break;
+    case 'deletedsn':
+        require_once "dosen/deletedsn.php";
+        break;
+    case 'tambahdosen':
+        require_once "dosen/tambahdosen.php";
+        break;
+    case 'tambahpgw':
+        require_once "pegawai/tambahpgw.php";
+        break;
+    case 'detailpgw':
+        require_once "pegawai/detailpgw.php";
+        break;
+    case 'editpgw':
+        require_once "pegawai/editpgw.php";
+        break;
+    case 'deletepgw':
+        require_once "pegawai/deletepgw.php";
+        break;
+    
 
 
     default:

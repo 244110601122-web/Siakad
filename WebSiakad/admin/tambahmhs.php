@@ -9,7 +9,6 @@ if (isset($_POST['simpan'])) {
     require_once "../config.php";
     $waktu = date("Y-m-d H:i:s");
 
-    // pastikan nama tabel sesuai dengan yang ada di phpMyAdmin
     $sql = "INSERT INTO mhs (nim, nama, gender, alamat, prodi, waktu)
             VALUES ('$nim', '$nama', '$jk', '$alamat', '$prodi', '$waktu')";
 

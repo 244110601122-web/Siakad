@@ -50,7 +50,7 @@ if (isset($_POST['cari'])) {
         </div>
         <div class="col-sm-6">
           <ol class="breadcrumb float-sm-end">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item"><a href="./?p=route.php">Home</a></li>
             <li class="breadcrumb-item active" aria-current="page">Data Mahasiswa</li>
           </ol>
         </div>
@@ -71,7 +71,7 @@ if (isset($_POST['cari'])) {
               <table>
                 <tr>
                   <td>
-                    <a href="./?p=tambahmhs.php" class="btn btn-success" style="width: 150px">+ Mahasiswa</a>
+                    <a href="./?p=tambahmhs" class="btn btn-success" style="width: 150px">+ Mahasiswa</a>
                   </td>
                   <td width="50"></td>
                   <td>
@@ -142,9 +142,9 @@ if (isset($_POST['cari'])) {
                       <td>$prodi</td>
                       <td>$d[waktu]</td>
                       <td>
-                        <a href='./?p=detail&id=$d[id]' class='btn btn-sm me-1 btn-primary'>Detail</a>
-                        <a href='./?p=edit&id=$d[id]' class='btn btn-sm me-1 btn-warning'>Edit</a>
-                        <a href='./?p=delete&id=$d[id]' class='btn btn-sm me-1 btn-danger'>Delete</a>
+                        <a href='./?p=detailmhs&id=$d[id]' class='btn btn-sm me-1 btn-primary'>Detail</a>
+                        <a href='./?p=editmhs&id=$d[id]' class='btn btn-sm me-1 btn-warning'>Edit</a>
+                        <a href='./?p=deletemhs&id=$d[id]' class='btn btn-sm me-1 btn-danger'>Delete</a>
                       </td>
                     </tr>";
                   }

@@ -3,10 +3,41 @@ error_reporting(0);
 date_default_timezone_set("asia/jakarta");
 
 session_start();
-if($_SESSION['isLogin']!=true or $_SESSION['level']!="admin"){
-  header("location:../indexx.php");
+
+if(!isset($_SESSION['isLogin']) || $_SESSION['isLogin'] != true){
+    header("location:../indexx.php");
+    exit;
 }
+
+if($_SESSION['level'] == "mhs"){
+    $allowed = ["mahasiswa.php", "detailmhs", "editmhs", "deletemhs", "tambahmhs", "dashboard.php"];
+
+    if(isset($_GET['p']) && !in_array($_GET['p'], $allowed)){
+        header("location:index.php?p=mahasiswa.php");
+        exit;
+    }
+}
+
+if($_SESSION['level'] == "dosen"){
+    $allowed = ["dosen.php", "tambahdosen", "detaildsn", "editdsn", "deletedsn", "dashboard.php"];
+
+    if(isset($_GET['p']) && !in_array($_GET['p'], $allowed)){
+        header("location:index.php?p=dosen.php");
+        exit;
+    }
+}
+
+if($_SESSION['level'] == "pegawai"){
+    $allowed = ["pegawai.php", "tambahpgw", "detailpgw", "editpgw", "deletepgw", "dashboard.php"];
+
+    if(isset($_GET['p']) && !in_array($_GET['p'], $allowed)){
+        header("location:index.php?p=pegawai.php");
+        exit;
+    }
+}
+
 ?>
+
 
 <!doctype html>
 <html lang="en">
@@ -328,34 +359,6 @@ if($_SESSION['isLogin']!=true or $_SESSION['level']!="admin"){
                   <i class="nav-icon bi bi-circle-fill"></i>
                <p>Pegawai</p>
                </a>
-              </li>
-              <li class="nav-item">
-                  <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-record-circle-fill"></i>
-                  <p>
-                       LEVEL 
-                        <i class="nav-arrow bi bi-chevron-right"></i>
-                      </p>
-                    </a>
-                    <ul class="nav nav-treeview">
-                      <li class="nav-item">
-                        <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
-                          <p>LEVEL</p>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
-                          <p>LEVEL</p>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
-                          <p>LEVEL</p>
-                        </a>
-                      </li>
                     </ul>
                   
             <!--end::Sidebar Menu-->
@@ -370,11 +373,11 @@ if($_SESSION['isLogin']!=true or $_SESSION['level']!="admin"){
       <!--begin::Footer-->
       <footer class="app-footer">
         <!--begin::To the end-->
-        <div class="float-end d-none d-sm-inline">Anything you want</div>
+        <div class="float-end d-none d-sm-inline">By Evana Daria</div>
         <!--end::To the end-->
         <!--begin::Copyright-->
         <strong>
-          Copyright &copy; 2014-2025&nbsp;
+          Copyright &copy; 2025&nbsp;
           <a href="https://SIAKAD.io" class="text-decoration-none">SIAKADio</a>.
         </strong>
         All rights reserved.

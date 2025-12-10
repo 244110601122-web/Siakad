@@ -1,29 +1,36 @@
 <?php
-$_SESSION['isLogin']=false;
-if(isset($_POST["btnLogin"])){
-    $tuser=$_POST['tuser'];
-    $tpass=$_POST['tpass'];
+session_start(); 
+
+if (isset($_POST["btnLogin"])) {
+    $tuser = $_POST['tuser'];
+    $tpass = $_POST['tpass'];
 
     require_once("config.php");
-    $sql="SELECT * FROM login WHERE username='$tuser' and password=md5('$tpass')";
-    $hasil=$db->query($sql);
-    $level=$hasil->fetch_array();
-    $jml=$hasil->num_rows;
-if($jml>0){
-    session_start();
-    $_SESSION['isLogin']=true;
-    $_SESSION['user']=$tuser;
-    $_SESSION['level']=$level['level'];
-    if($_SESSION['level']=="admin"){
-        header("location:admin/");
-    }elseif($_SESSION['level']=="dosen"){
-        header("location:admin/dosen.php");
-    }elseif($_SESSION['level']=="mhs"){
-        header("location:mahasiswa/");
+
+    $sql = "SELECT * FROM login WHERE username='$tuser' AND password=md5('$tpass')";
+    $hasil = $db->query($sql);
+    $jml = $hasil->num_rows;
+
+    if ($jml > 0) {
+        $data = $hasil->fetch_assoc(); 
+
+        $_SESSION['isLogin'] = true;
+        $_SESSION['user'] = $tuser;
+        $_SESSION['level'] = $data['level'];
+
+        if ($_SESSION['level'] == "admin") {
+            header("location: admin/index.php?p=dashboard.php");
+        } elseif ($_SESSION['level'] == "dosen") {
+            header("location: admin/index.php?p=dosen.php");
+        } elseif ($_SESSION['level'] == "mhs") {
+            header("location: admin/index.php?p=mahasiswa.php");
+        } elseif ($_SESSION['level'] == "pegawai") {
+            header("location: admin/index.php?p=pegawai.php");
+        }
+        exit();
+    } else {
+        echo "<div class='alert alert-danger alert-dismissible'>Username atau Password Salah!</div>";
     }
-}else{
-    echo"<div class='alert alert-danger alert-dismissible'>Username atau Password Salah!</div>";
-}
 }
 ?>
 
